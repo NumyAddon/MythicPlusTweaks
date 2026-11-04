@@ -610,11 +610,14 @@ function Module:OnPortalUsed(fullName, mapID, spellID, source)
         fullName = classColor:WrapTextInColorCode(fullName);
     end
     local name = C_ChallengeMode.GetMapUIInfo(mapID);
-    local spellID = mapID and self:GetSpellIDForMapID(mapID);
+    local spellID, remainingCD
+    if mapID then
+        spellID, remainingCD = self:GetSpellIDForMapID(mapID);
+    end
     if self.db.chatOnGroupCast and (not self.db.chatOnGroupCastDisabledDuringPopup or not self.joinPopup:IsShown()) then
         Main:Print(fullName, 'used a portal to', name, spellID and teleportMessage:format(spellID) or '');
     end
-    if self.db.popupOnGroupCast and not self.joinPopup:IsShown() then
+    if (not remainingCD or remainingCD < (7.75 * 60)) and self.db.popupOnGroupCast and not IsInRaid() and not self.joinPopup:IsShown() then
         self:ShowJoinPopup(mapID, name, fullName .. ' used a portal, join them?', 'Teleport Detected', false);
     end
 end
@@ -704,14 +707,14 @@ function Module:OnKeystoneTooltip(tooltip, mapID)
 end
 
 --- @param mapID number
---- @return number|nil spellID # nil if unknown or on cooldown
+--- @return (number)|(nil)|(nil, number) # spellID, remainingCD
 function Module:GetSpellIDForMapID(mapID)
     local mapKey = Data.Portals.maps[mapID];
     if not mapKey then return nil; end
 
     local spell = Data.Portals.dungeonPortals[mapKey];
     local spellID = spell and spell:spellID();
-    if not spell or not spell:available() or GetRemainingSpellCooldown(spellID) > 3 then return nil; end
+    if not spell or not spell:available() or GetRemainingSpellCooldown(spellID) > 3 then return nil, GetRemainingSpellCooldown(spellID); end
 
     return spellID;
 end
