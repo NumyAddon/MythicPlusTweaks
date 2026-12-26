@@ -37,8 +37,6 @@ Data.ActivityIdToChallengeMapIdMap = {
     [473] = 234, -- Return to Karazhan: Upper
     [1793] = 234, -- Return to Karazhan: Upper
     [1794] = 234, -- Return to Karazhan: Upper
-    [486] = 239, -- Seat of the Triumvirate
-    [1786] = 239, -- Seat of the Triumvirate
     [502] = 244, -- Atal'Dazar
     [518] = 245, -- Freehold
     [526] = 246, -- Tol Dagor
@@ -92,11 +90,13 @@ Data.ActivityIdToChallengeMapIdMap = {
     [1760] = 558, -- Magisters' Terrace
     [1768] = 559, -- Nexus-Point Xenas
     [1764] = 560, -- Maisara Caverns
+    [486] = 583, -- Seat of the Triumvirate
     [1949] = 584, -- The Blinding Vale
     [1951] = 585, -- Voidscar Arena
     [1952] = 586, -- Den of Nalorakk
     [1950] = 587, -- Murder Row
     [1933] = 588, -- Altar of Fangs
+    [2048] = 593, -- Thraegar's Stand
 };
 
 --- @type table<number, number> # [challengeModeMapID] = EJ button texture
@@ -188,6 +188,8 @@ Data.IconMap = {
     [586] = 7478530, -- Den of Nalorakk
     [587] = 7467175, -- Murder Row
     [588] = 7956179, -- Altar of Fangs
+    [592] = 522356, -- Halls of Origination
+    [593] = 8500169, -- Thraegar's Stand
 };
 
 Data.Portals = {};
@@ -294,6 +296,7 @@ do
             toy(162973), -- Greatfather Winter's Hearthstone
             toy(163045), -- Headless Horseman's Hearthstone
             toy(209035), -- Hearthstone of the Flame
+            toy(281136), -- Hiveborne Hearthstone
             toy(168907), -- Holographic Digitalization Hearthstone
             toy(184353), -- Kyrian Hearthstone
             toy(257736), -- Lightcalled Hearthstone
@@ -311,11 +314,13 @@ do
             toy(165670), -- Peddlefeet's Lovely Hearthstone
             toy(263933), -- Preyseeker's Hearthstone
             toy(235016), -- Redeployment Module
+            toy(281615), -- Shadeweaver's Hearthstone
             toy(212337), -- Stone of the Hearth
             toy(64488), -- The Innkeeper's Daughter
             toy(193588), -- Timewalker's Hearthstone
             toy(142542), -- Tome of Town Portal
             toy(183716), -- Venthyr Sinstone
+            toy(288912), -- Wood-Cursed Hearthstone
         },
     };
     --- @param areaID number
@@ -331,90 +336,6 @@ do
             implementations = hearthstoneImplementations,
         };
     end
-
-    local hearthstones = {
-        SilvermoonMidnight = hearthstone(16645),
-        Tazavesh = hearthstone(15781),
-        Dornogal = hearthstone(14771),
-        Valdrakken = hearthstone(13862),
-    };
-
-    local toys = {
-        SilvermoonMidnightArcantina = toy(253629), -- exits out into silvermoon city
-        DalaranNorthrend = item(52251), -- Jaina's Locket
-        GarrisonHearthstone = toy(110560),
-        DalaranHearthstone = toy(140192),
-        EngiWormholeDraenor = toy(112059), -- Engineering, can select which zone to go to
-        EngiWormholeNorthrend = toy(48933), -- Engineering, can't select zone
-        EngiWormholePandaria = toy(87215), -- Engineering, can't select zone
-        EngiWormholeArgus = toy(151652), -- Engineering, can't select zone
-        EngiWormholeZandalar = toy(168808), -- Engineering, can't select zone
-        EngiWormholeKulTiras = toy(168807), -- Engineering, can't select zone
-        EngiWormholeShadowlands = toy(172924), -- Engineering, can select which zone to go to
-        EngiWormholeDragonIsles = toy(198156), -- Engineering, can select which zone to go to
-        EngiWormholeKhazAlgar = toy(221966), -- Engineering, can select which zone to go to
-        EngiWormholeQuelThalas = toy(248485), -- Engineering, can select which zone to go to
-        EngiToshelysStation = toy(30544), -- Gnomish Engineering, Blade's Edge Mountains, northern Outland
-        EngiGadgetzan = toy(18986), -- Gnomish Engineering, Tanaris, north-east of Uldum
-        EngiArea52 = toy(30542), -- Goblin Engineering, Netherstorm, northern Outland
-        EngiEverlook = toy(18984), -- Goblin Engineering, Winterspring, north of Mount Hyjal, probably kinda useless for this ;)
-    };
-    local mage = {
-        Dazaralor = classTeleport(281404),
-        Stormshield = classTeleport(176248),
-        ValeofEternalBlossoms1 = classTeleport(132621),
-        ValeofEternalBlossoms2 = classTeleport(132627),
-        Warspear = classTeleport(176242),
-        LegionOrderHall = classTeleport(193759), -- Hall of the Guardian, useful for all legion locations
-        Boralus = classTeleport(281403),
-        DalaranBrokenIsles = classTeleport(224869),
-        DalaranNorthrend = classTeleport(53140),
-        Darnassus = classTeleport(3565),
-        Exodar = classTeleport(32271),
-        Ironforge = classTeleport(3562),
-        Orgrimmar = classTeleport(3567),
-        Shattrath1 = classTeleport(33690),
-        Shattrath2 = classTeleport(35715),
-        SilvermoonTbc = classTeleport(32272),
-        Stonard = classTeleport(49358),
-        Stormwind = classTeleport(3561),
-        Theramore = classTeleport(49359),
-        ThunderBluff = classTeleport(3566),
-        TolBarad1 = classTeleport(88342),
-        TolBarad2 = classTeleport(88344),
-        Undercity = classTeleport(3563),
-        DalaranCrater = classTeleport(120145),
-        Oribos = classTeleport(344587),
-        Valdrakken = classTeleport(395277),
-        Dornogal = classTeleport(446540),
-        SilvermoonMidnight = classTeleport(1259190),
-    };
-    local others = {
-        DruidDreamwalk = classTeleport(193753),
-        CastleNathria = dungeonPortal(373190), -- requires clearing on mythic in SL S4
-    };
-    local locations = {
-        SilvermoonMidnight = {
-            hearthstones.SilvermoonMidnight,
-            mage.SilvermoonMidnight,
-            toys.SilvermoonMidnightArcantina,
-            toys.EngiWormholeQuelThalas,
-        },
-        Dornogal = {
-            hearthstones.Dornogal,
-            mage.Dornogal,
-        },
-        Valdrakken = {
-            hearthstones.Valdrakken,
-            mage.Valdrakken,
-        },
-        currentHub = {
-            hearthstones.SilvermoonMidnight,
-            mage.SilvermoonMidnight,
-            toys.SilvermoonMidnightArcantina,
-        },
-    };
-    for _, location in pairs(locations) do locations[location] = location; end
 
     --- @type table<string, MPT_SpellTeleportImpl>
     Data.Portals.dungeonPortals = {
@@ -481,6 +402,7 @@ do
         CinderbrewMeadery = dungeonPortal(445440, 467546),
         GrimBatol = dungeonPortal(445424),
         OperationFloodgate = dungeonPortal(1216786),
+        TheStonecore = dungeonPortal(1326101),
         EcoDomeAldani = dungeonPortal(1237215),
         PitofSaron = dungeonPortal(1254555),
         WindrunnerSpire = dungeonPortal(1254400),
@@ -492,6 +414,7 @@ do
         DenofNalorakk = dungeonPortal(1286807),
         MurderRow = dungeonPortal(1286809),
         AltarofFangs = dungeonPortal(1286812),
+        ThraegarsStand = dungeonPortal(1326003),
     };
 
     --- @type table<number, string> # [mapID] = map key
@@ -583,9 +506,98 @@ do
         [586] = 'DenofNalorakk',
         [587] = 'MurderRow',
         [588] = 'AltarofFangs',
+        [592] = 'HallsofOrigination',
+        [593] = 'ThraegarsStand',
     };
 
     local dungeon = Data.Portals.dungeonPortals;
+
+    local hearthstones = {
+        SilvermoonMidnight = hearthstone(16645),
+        Tazavesh = hearthstone(15781),
+        Dornogal = hearthstone(14771),
+        Valdrakken = hearthstone(13862),
+    };
+
+    local toys = {
+        SilvermoonMidnightArcantina = toy(253629), -- exits out into silvermoon city
+        DalaranNorthrend = item(52251), -- Jaina's Locket
+        GarrisonHearthstone = toy(110560),
+        DalaranHearthstone = toy(140192),
+        EngiWormholeDraenor = toy(112059), -- Engineering, can select which zone to go to
+        EngiWormholeNorthrend = toy(48933), -- Engineering, can't select zone
+        EngiWormholePandaria = toy(87215), -- Engineering, can't select zone
+        EngiWormholeArgus = toy(151652), -- Engineering, can't select zone
+        EngiWormholeZandalar = toy(168808), -- Engineering, can't select zone
+        EngiWormholeKulTiras = toy(168807), -- Engineering, can't select zone
+        EngiWormholeShadowlands = toy(172924), -- Engineering, can select which zone to go to
+        EngiWormholeDragonIsles = toy(198156), -- Engineering, can select which zone to go to
+        EngiWormholeKhazAlgar = toy(221966), -- Engineering, can select which zone to go to
+        EngiWormholeQuelThalas = toy(248485), -- Engineering, can select which zone to go to
+        EngiToshelysStation = toy(30544), -- Gnomish Engineering, Blade's Edge Mountains, northern Outland
+        EngiGadgetzan = toy(18986), -- Gnomish Engineering, Tanaris, north-east of Uldum
+        EngiArea52 = toy(30542), -- Goblin Engineering, Netherstorm, northern Outland
+        EngiEverlook = toy(18984), -- Goblin Engineering, Winterspring, north of Mount Hyjal, probably kinda useless for this ;)
+    };
+    local mage = {
+        Dazaralor = classTeleport(281404),
+        Stormshield = classTeleport(176248),
+        ValeofEternalBlossoms1 = classTeleport(132621),
+        ValeofEternalBlossoms2 = classTeleport(132627),
+        Warspear = classTeleport(176242),
+        LegionOrderHall = classTeleport(193759), -- Hall of the Guardian, useful for all legion locations
+        Boralus = classTeleport(281403),
+        DalaranBrokenIsles = classTeleport(224869),
+        DalaranNorthrend = classTeleport(53140),
+        Darnassus = classTeleport(3565),
+        Exodar = classTeleport(32271),
+        Ironforge = classTeleport(3562),
+        Orgrimmar = classTeleport(3567),
+        Shattrath1 = classTeleport(33690),
+        Shattrath2 = classTeleport(35715),
+        SilvermoonTbc = classTeleport(32272),
+        Stonard = classTeleport(49358),
+        Stormwind = classTeleport(3561),
+        Theramore = classTeleport(49359),
+        ThunderBluff = classTeleport(3566),
+        TolBarad1 = classTeleport(88342),
+        TolBarad2 = classTeleport(88344),
+        Undercity = classTeleport(3563),
+        DalaranCrater = classTeleport(120145),
+        Oribos = classTeleport(344587),
+        Valdrakken = classTeleport(395277),
+        Dornogal = classTeleport(446540),
+        SilvermoonMidnight = classTeleport(1259190),
+    };
+    local others = {
+        DruidDreamwalk = classTeleport(193753),
+        CastleNathria = dungeonPortal(373190), -- requires clearing on mythic in SL S4
+    };
+    local locations = {
+        SilvermoonMidnight = {
+            hearthstones.SilvermoonMidnight,
+            mage.SilvermoonMidnight,
+            toys.SilvermoonMidnightArcantina,
+            toys.EngiWormholeQuelThalas,
+            dungeon.MurderRow,
+        },
+        Dornogal = {
+            hearthstones.Dornogal,
+            mage.Dornogal,
+        },
+        Valdrakken = {
+            hearthstones.Valdrakken,
+            mage.Valdrakken,
+        },
+        currentHub = {
+            hearthstones.SilvermoonMidnight,
+            mage.SilvermoonMidnight,
+            toys.SilvermoonMidnightArcantina,
+            dungeon.MurderRow,
+        },
+    };
+    for _, location in pairs(locations) do locations[location] = location; end
+
     --- @type table<string, table<MPT_TeleportImpl|MPT_HearthstoneTeleportImpl>>
     Data.Portals.alternates = {
         TempleoftheJadeSerpent = {},
@@ -614,7 +626,12 @@ do
             locations.currentHub,
             toys.EngiWormholeDraenor,
         },
-        IronDocks = {},
+        IronDocks = {
+            locations.currentHub,
+            dungeon.GrimrailDepot,
+            dungeon.TheEverbloom,
+            toys.EngiWormholeDraenor,
+        },
         EyeofAzshara = {},
         DarkheartThicket = {
             dungeon.BlackRookHold,
@@ -687,7 +704,14 @@ do
             dungeon.AtalDazar,
             dungeon.TheMOTHERLODE,
         },
-        TheUnderrot = {},
+        TheUnderrot = {
+            locations.currentHub,
+            toys.EngiWormholeZandalar,
+            mage.Dazaralor,
+            dungeon.AtalDazar,
+            dungeon.KingsRest,
+            dungeon.TempleofSethraliss,
+        },
         ShrineoftheStorm = {},
         SiegeofBoralus = {
             mage.Boralus,
@@ -725,8 +749,8 @@ do
         Plaguefall = {},
         SanguineDepths = {
             others.CastleNathria,
-            dungeon.HallsofAtonement,
             locations.currentHub,
+            dungeon.HallsofAtonement,
             toys.EngiWormholeShadowlands,
         },
         SpiresofAscension = {
@@ -773,9 +797,9 @@ do
             locations.currentHub,
         },
         UldamanLegacyofTyr = {
+            locations.currentHub,
             locations.Valdrakken, -- tbh, there isn't really any 'good' alternative for this one
             dungeon.GrimBatol,
-            locations.currentHub,
         },
         Neltharus = {
             dungeon.RubyLifePools,
@@ -796,7 +820,10 @@ do
             locations.Valdrakken,
             locations.currentHub,
         },
-        TheVortexPinnacle = {},
+        TheVortexPinnacle = {
+            locations.currentHub,
+            dungeon.HallsofOrigination,
+        },
         ThroneoftheTides = {
             locations.currentHub, -- tbh, there isn't really any 'good' alternative for this one
         },
@@ -860,7 +887,11 @@ do
             locations.Dornogal,
             toys.EngiWormholeKhazAlgar,
         },
-        TheStonecore = {},
+        TheStonecore = {
+            locations.currentHub,
+            mage.Orgrimmar, -- pretty bad
+            mage.Stormwind, -- pretty bad
+        },
         EcoDomeAldani = {
             dungeon.Tazavesh,
             hearthstones.Tazavesh,
@@ -917,6 +948,14 @@ do
             locations.currentHub,
             locations.SilvermoonMidnight,
             dungeon.DenofNalorakk,
+        },
+        HallsofOrigination = {
+            locations.currentHub,
+            dungeon.TheVortexPinnacle,
+        },
+        ThraegarsStand = {
+            locations.currentHub,
+            locations.SilvermoonMidnight,
         },
     };
 

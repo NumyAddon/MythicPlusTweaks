@@ -101,6 +101,8 @@ Module.shortNames = {
     [586] = { "DoN", "Den of Nalorakk" }, -- Den of Nalorakk
     [587] = { "MR", "Murder Row" }, -- Murder Row
     [588] = { "AoF", "Altar of Fangs" }, -- Altar of Fangs
+    [592] = { "HoO", "Halls of Orig" }, -- Halls of Origination
+    [593] = { "TS", "Thraegar's Stand" }, -- Thraegar's Stand
 };
 
 function Module:OnInitialize()
