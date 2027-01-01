@@ -286,6 +286,9 @@ end
 
 function Util:CopyText(text, optionalTitleSuffix)
     if not self.dialogName then
+        local function hidePopup(editBox)
+            editBox:GetParent():Hide();
+        end
         --- @private
         self.dialogName = 'MythicPlusTweaksCopyTextDialog';
         StaticPopupDialogs[self.dialogName] = {
@@ -294,22 +297,20 @@ function Util:CopyText(text, optionalTitleSuffix)
             --- @param dialog StaticPopupTemplate
             --- @param data string
             OnShow = function(dialog, data)
-                local function HidePopup()
-                    dialog:Hide();
-                end
                 --- @type StaticPopupTemplate_EditBox
                 local editBox = dialog.GetEditBox and dialog:GetEditBox() or dialog.editBox;
-                editBox:SetScript('OnEscapePressed', HidePopup);
-                editBox:SetScript('OnEnterPressed', HidePopup);
                 editBox:SetScript('OnKeyUp', function(_, key)
-                    if IsControlKeyDown() and (key == 'C' or key == 'X') then
-                        HidePopup();
+                    AutoCompleteEditBox_OnKeyUp(editBox, key);
+                    if (dialog.which == self.dialogName) and IsControlKeyDown() and ((key == 'C') or (key == 'X')) then
+                        dialog:Hide();
                     end
                 end);
                 editBox:SetMaxLetters(0);
                 editBox:SetText(data);
                 editBox:HighlightText();
             end,
+            EditBoxOnEnterPressed = hidePopup,
+            EditBoxOnEscapePressed = hidePopup,
             hasEditBox = true,
             editBoxWidth = 240,
             timeout = 0,
